@@ -1,0 +1,17 @@
+# Maven 构建产物
+target/
+
+# 运行期数据：检查点、待审批清单、Agent 写入的演示文件
+data/
+workspace/
+
+# Eclipse / IDE
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# 系统与日志
+.DS_Store
+*.log

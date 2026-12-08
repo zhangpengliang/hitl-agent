@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hitl-agent
+  ai:
+    openai:
+      # 指向任意 OpenAI 兼容端点：百炼 compatible-mode、DeepSeek、方舟等
+      api-key: ${AI_API_KEY:not-configured}
+      base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+      chat:
+        options:
+          model: ${AI_MODEL:qwen-plus}
+          temperature: 0.3
+  mvc:
+    problemdetails:
+      enabled: false
+
+logging:
+  level:
+    com.example.hitl: INFO
+    com.alibaba.cloud.ai.graph: INFO
+
+hitl:
+  workspace-dir: ./workspace
+  checkpoint:
+    dir: ./data/checkpoints
+  approval:
+    store-file: ./data/approvals.json
+    timeout-minutes: 30
